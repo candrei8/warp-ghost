@@ -1,0 +1,25 @@
+[package]
+name = "warp_agent_launcher"
+version = "0.1.0"
+edition = "2021"
+description = "Multi-agent launcher ported from GhostShell's swarm architecture — runs N CLI agents (claude/gemini/codex) in parallel PTYs. Standalone, does not modify the Warp terminal."
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "warp-agents"
+path = "src/bin/warp_agents.rs"
+
+[dependencies]
+portable-pty = "0.8"
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
